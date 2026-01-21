@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Meenal</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+/* ===== BACKGROUND IMAGE ===== */
+.bg{
+  position:fixed;
+  inset:0;
+  z-index:-2;
+}
+.bg img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  animation:bgReveal 4s ease forwards;
+}
+@keyframes bgReveal{
+  from{opacity:0;transform:scale(1.08)}
+  to{opacity:1;transform:scale(1)}
+}
+
+/* Dark overlay */
+.overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.45);
+  z-index:-1;
+}
+
+/* BODY */
+body{
+  font-family:'Segoe UI',sans-serif;
+  background:black;
+  text-align:center;
+  overflow:hidden;
+}
+
+/* START SCREEN */
+.start{
+  position:fixed;
+  inset:0;
+  background:black;
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  z-index:200;
+}
+.start button{
+  margin-top:20px;
+  padding:15px 40px;
+  font-size:1.1rem;
+  border:none;
+  border-radius:40px;
+  background:#ff5c8d;
+  color:white;
+  cursor:pointer;
+}
+
+/* CONTENT */
+.container{
+  padding:40px 20px;
+  opacity:0;
+  transition:opacity 1s ease;
+}
+
+/* TITLE */
+h1{
+  font-size:3rem;
+  color:white;
+  text-shadow:0 8px 25px rgba(0,0,0,.8);
+  letter-spacing:.15em;
+  opacity:0;
+  transform:translateY(40px);
+  transition:1.8s ease;
+}
+h1.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* MESSAGE */
+.card{
+  background:white;
+  padding:20px;
+  border-radius:20px;
+  max-width:520px;
+  margin:30px auto;
+  box-shadow:0 15px 40px rgba(0,0,0,.25);
+  opacity:0;
+  transform:translateY(30px);
+  transition:1.5s ease;
+}
+.card.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* GIFTS */
+.gifts{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:20px;
+  max-width:500px;
+  margin:40px auto;
+  opacity:0;
+  transition:1.5s ease;
+}
+.gifts.show{opacity:1}
+.gift{
+  background:#fff0f6;
+  padding:25px;
+  border-radius:20px;
+  font-weight:bold;
+}
+
+/* MODAL */
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.95);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity 1.2s ease;
+  z-index:100;
+}
+.modal.show{
+  opacity:1;
+  pointer-events:auto;
+}
+.modal img{
+  max-width:85%;
+  max-height:75%;
+  border-radius:25px;
+  box-shadow:0 50px 140px rgba(255,255,255,.25);
+  animation:zoom 1.6s ease;
+}
+@keyframes zoom{
+  from{transform:scale(.7);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+.modal p{
+  color:white;
+  font-size:1.3rem;
+  margin-top:25px;
+  opacity:.85;
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND -->
+<div class="bg">
+  <img src="c:\Users\padmashree\Downloads\meenal_bg2.jpg.jpeg" alt="Background">
+</div>
+<div class="overlay"></div>
+
+<!-- START SCREEN -->
+<div class="start" id="startScreen">
+  <h2>For You 💖</h2>
+  <button onclick="startExperience()">Start with Music 🎵</button>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="container" id="container">
+  <h1 id="title">🎉 HAPPY BIRTHDAY 🎂<br>MEENAL ❤️</h1>
+
+  <div class="card" id="card">
+    May your life be full of happiness, love, surprises and smiles.<br>
+    Don’t worry — everything is going to be all right 💖
+  </div>
+
+  <div class="gifts" id="gifts">
+    <div class="gift">💐 Flowers</div>
+    <div class="gift"> Photo</div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+  <img id="modalImg">
+  <p id="modalText"></p>
+</div>
+
+<!-- AUDIO -->
+<audio id="music" loop preload="auto">
+  <source src="c:\Users\padmashree\Downloads\mast_magan.mpeg" type="audio/mpeg">
+</audio>
+
+<script>
+const title = document.getElementById('title');
+const card = document.getElementById('card');
+const gifts = document.getElementById('gifts');
+const modal = document.getElementById('modal');
+const modalImg = document.getElementById('modalImg');
+const modalText = document.getElementById('modalText');
+const music = document.getElementById('music');
+const container = document.getElementById('container');
+
+const sequence = [
+  {
+    img: 'https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcT9qtnNtTBbsIO1XpU3dvrCTSbR76H6R_NGCflaAno_cq1V3IAtyHQq7RsAcVOwCz6a9TMI5A6kQOl1D5Xvl0VSzxSFv9zzcKUqNnHbtGo',
+    text: 'For you — not flowers, but feelings 💖'
+  },
+  {
+    img: 'image2.jpeg',
+    text: 'Some things are meant for the right time ✨'
+  }
+];
+
+let index = 0;
+
+function startExperience(){
+  document.getElementById("startScreen").style.display = "none";
+
+  music.volume = 0.8;
+  music.play();
+
+  container.style.opacity = 1;
+  setTimeout(() => title.classList.add('show'), 500);
+  setTimeout(() => card.classList.add('show'), 2500);
+  setTimeout(() => gifts.classList.add('show'), 4500);
+  setTimeout(runSequence, 6000);
+}
+
+function runSequence(){
+  if(index >= sequence.length){
+    modal.classList.remove('show');
+    return;
+  }
+
+  modal.classList.add('show');
+  modalImg.src = sequence[index].img;
+  modalText.innerHTML = sequence[index].text;
+
+  setTimeout(() => {
+    modal.classList.remove('show');
+    index++;
+    setTimeout(runSequence, 1200);
+  }, 3500);
+}
+</script>
+
+</body>
+</html>
